@@ -216,7 +216,7 @@ ul, ol, dl, dd { margin: 0; padding: 0; list-style: none; }
 .sec-head--light .sec-lead { color: var(--paper-mut); }
 
 /* ================= NUMBERED (факторы) ================= */
-.numbered { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line-soft); border: 1px solid var(--line-soft); }
+.numbered { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line-soft); border: 1px solid var(--line-soft); }
 .numbered li { background: var(--bg); padding: 26px 24px 30px; }
 .numbered__n {
   display: block; font-family: var(--mono); font-size: 12px; font-weight: 500;
@@ -224,6 +224,11 @@ ul, ol, dl, dd { margin: 0; padding: 0; list-style: none; }
 }
 .numbered h3 { font-size: 17.5px; margin-bottom: 10px; letter-spacing: -0.012em; }
 .numbered p { font-size: 14.5px; color: var(--mut); line-height: 1.6; }
+
+.application-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; }
+.application-photos figure { margin: 0; }
+.application-photos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.application-photos figcaption { margin-top: 12px; color: var(--mut); font-size: 14px; }
 
 /* ================= SPEC TABLE (каталог) ================= */
 .spec { border-top: 1px solid var(--paper-ink); }

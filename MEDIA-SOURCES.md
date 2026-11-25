@@ -1,5 +1,12 @@
 # Media sources — Ai Industrial
 
+## Current customer-supplied update
+Customer explicitly requested use of these supplied photos: client-steel.webp (img_40446aae31fa.jpg), client-production.webp (img_0c8d87c71e3b.jpg), client-panels.webp (img_379888e860d3.jpg). Converted to WebP without enlargement. Author/license not independently verified; do not attribute them to Commons or assert company ownership of facilities.
+Customer-selected building reference: https://fenixgrup.ru/i/form.jpg, saved as warehouse-reference.jpg (1890 × 1494). Presented as an application example, not Ai Industrial premises. Independent commercial reuse license unverified.
+The older coated-steel and IBC images below are retained files, no longer displayed in the catalogue.
+
+## Historical licensed assets
+
 Five genuine photographs (four catalogue photographs and one separate hero image) retrieved from Wikimedia Commons. Licenses and author fields were checked through the Commons imageinfo/extmetadata API. No generated images or supplier images with ambiguous rights are embedded.
 
 All photos are illustrative category examples, not Ai Industrial inventory, premises, supplier relationships, or confirmed product specifications. IBC contents are unknown. The catalogue coated-coil photo shows the Ruukki factory in Kankaanpaa, Finland. The hero shows galvanized steel coils photographed for Leeco Steel Trading; neither facility is Ai Industrial's and no affiliation is implied. Poor generic fastener photos were removed rather than misrepresented as exact sandwich-panel screws.
