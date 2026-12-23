@@ -2,67 +2,6 @@
 (function () {
   'use strict';
 
-  /* ---------- декоративное видео: сначала фото, затем локальный MP4 ---------- */
-  var heroVideo = document.getElementById('heroVideo');
-  if (heroVideo) {
-    var motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    var connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-    var heroVisible = true;
-    var pageLoaded = document.readyState === 'complete';
-    var playbackFailed = false;
-
-    function videoAllowed() {
-      return !motionPreference.matches && !(connection &&
-        (connection.saveData || /(^|-)2g$/.test(connection.effectiveType || '')));
-    }
-    function updateHeroVideo() {
-      if (!videoAllowed()) {
-        heroVideo.pause();
-        heroVideo.classList.remove('is-playing');
-        if (heroVideo.hasAttribute('src')) {
-          heroVideo.removeAttribute('src');
-          heroVideo.load();
-        }
-        return;
-      }
-      if (!pageLoaded || playbackFailed) return;
-      if (document.hidden || !heroVisible) {
-        heroVideo.pause();
-        return;
-      }
-      if (!heroVideo.hasAttribute('src')) {
-        heroVideo.muted = true;
-        heroVideo.src = heroVideo.dataset.src;
-      }
-      var playback = heroVideo.play();
-      if (playback && playback.catch) playback.catch(function () {
-        playbackFailed = true;
-        heroVideo.classList.remove('is-playing');
-      });
-    }
-    heroVideo.addEventListener('playing', function () {
-      heroVideo.classList.add('is-playing');
-    });
-    heroVideo.addEventListener('error', function () {
-      playbackFailed = true;
-      heroVideo.classList.remove('is-playing');
-    });
-    window.addEventListener('load', function () {
-      pageLoaded = true;
-      updateHeroVideo();
-    }, { once: true });
-    document.addEventListener('visibilitychange', updateHeroVideo);
-    motionPreference.addEventListener('change', updateHeroVideo);
-    if (connection && connection.addEventListener) connection.addEventListener('change', updateHeroVideo);
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        heroVisible = entries[0].isIntersecting;
-        updateHeroVideo();
-      }).observe(heroVideo.parentElement);
-    }
-    updateHeroVideo();
-  }
-
   /* ---------- год в подвале ---------- */
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
