@@ -74,7 +74,7 @@
 
   /* ---------- появление секций при скролле ---------- */
   var revealTargets = document.querySelectorAll(
-    '.sec-head, .numbered, .spec, .why, .steps, .cta__left, .cta__right, .facts'
+    '.sec-head, .numbered, .spec, .why, .steps, .cta__left, .cta__right, .facts, .catalog-doc, .stock-facts, .coatings'
   );
 
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
